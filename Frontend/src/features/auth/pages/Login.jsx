@@ -4,6 +4,7 @@ import "../auth.form.scss"
 import { useAuth } from '../hooks/useAuth'
 import Loader from '../../../components/Loader'
 import { usePageMeta } from '../../../components/usePageMeta'
+import PageShell from '../../../components/PageShell'
 import FormField from '../components/FormField'
 import { validateLogin } from '../validation.js'
 
@@ -37,6 +38,7 @@ const Login = () => {
     }
 
     return (
+        <PageShell>
         <main className='auth-page'>
             <div className="form-container">
                 <header className='auth-header'>
@@ -60,6 +62,7 @@ const Login = () => {
                 <p className='auth-switch'>Don't have an account? <Link to="/register">Register</Link> </p>
             </div>
         </main>
+        </PageShell>
     )
 }
 

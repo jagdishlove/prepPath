@@ -1,5 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router'
+import Navbar from '../../components/Navbar'
+import HeroPreview from './HeroPreview'
 import Footer from '../../components/Footer'
 import { usePageMeta } from '../../components/usePageMeta'
 import './marketing.scss'
@@ -14,16 +16,18 @@ const FEATURES = [
 
 const STEPS = [ 'Paste the job description', 'Upload your resume or describe yourself', 'Get your preparation plan' ]
 
+const NAV_LINKS = [
+    { href: '#features', label: 'Features' },
+    { href: '#how-it-works', label: 'How it works' }
+]
+
 const Landing = () => {
 
     usePageMeta('AI Interview Preparation', 'Turn a job description and your resume into interview questions, skill gaps and a day-by-day preparation plan.')
 
     return (
         <div className='landing'>
-            <header className='landing__nav'>
-                <span className='landing__brand'><img src='/favicon.svg' alt='' width='32' height='32' />PrepPath</span>
-                <Link to='/login' className='landing__link'>Log in</Link>
-            </header>
+            <Navbar links={NAV_LINKS} />
 
             <main className='landing__main'>
                 <section className='landing__hero'>
@@ -33,9 +37,10 @@ const Landing = () => {
                         <Link to='/register' className='cta'>Get started</Link>
                         <Link to='/login' className='cta cta--secondary'>I have an account</Link>
                     </div>
+                    <HeroPreview />
                 </section>
 
-                <section>
+                <section id='features'>
                     <h2>What you get</h2>
                     <ul className='landing__grid'>
                         {FEATURES.map(feature => (
@@ -44,7 +49,7 @@ const Landing = () => {
                     </ul>
                 </section>
 
-                <section>
+                <section id='how-it-works'>
                     <h2>How it works</h2>
                     <ol className='landing__grid'>
                         {STEPS.map((step, i) => (

@@ -1,0 +1,94 @@
+.navbar {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 100;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+
+    &__bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 56px;
+        padding: 0.5rem 0.6rem 0.5rem 1rem;
+        background-color: rgba(#161b22, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid #2a3348;
+        border-radius: 999px;
+    }
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: #e6edf3;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    &__menu {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+
+        a {
+            padding: 0.5rem 0.9rem;
+            border-radius: 999px;
+            color: #adbac7;
+            font-size: 0.875rem;
+            text-decoration: none;
+
+            &:hover {
+                color: #e6edf3;
+                background-color: #1c2230;
+            }
+        }
+
+        a.navbar__cta {
+            background-color: #ff2d78;
+            color: #fff;
+            font-weight: 600;
+        }
+    }
+
+    &__toggle {
+        display: none;
+        width: 40px;
+        height: 40px;
+        background: none;
+        border: 1px solid #2a3348;
+        border-radius: 50%;
+        color: #e6edf3;
+        cursor: pointer;
+    }
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        &__toggle {
+            display: block;
+        }
+
+        &__menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            align-items: stretch;
+            padding: 0.5rem;
+            background-color: #161b22;
+            border: 1px solid #2a3348;
+            border-radius: 1rem;
+            text-align: center;
+
+            &--open {
+                display: flex;
+            }
+        }
+    }
+}

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router'
+import Navbar from '../../components/Navbar'
 import Footer, { CONTACT_URL } from '../../components/Footer'
 import { usePageMeta } from '../../components/usePageMeta'
 import './marketing.scss'
@@ -10,9 +10,7 @@ const Privacy = () => {
 
     return (
         <div className='landing'>
-            <header className='landing__nav'>
-                <Link to='/' className='landing__brand'><img src='/favicon.svg' alt='' width='32' height='32' />PrepPath</Link>
-            </header>
+            <Navbar />
             <main className='landing__main landing__legal'>
                 <h1>Privacy Policy</h1>
                 <p>Last updated: 28 December 2026. PrepPath is a personal portfolio project, not a commercial service.</p>

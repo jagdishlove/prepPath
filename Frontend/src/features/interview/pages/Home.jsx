@@ -8,7 +8,7 @@ import Footer from '../../../components/Footer'
 import Loader from '../../../components/Loader'
 import { usePageMeta } from '../../../components/usePageMeta'
 import ConfirmDialog from '../../../components/ConfirmDialog'
-import UserMenu from '../../auth/components/UserMenu'
+import Navbar from '../../../components/Navbar'
 
 const Home = () => {
 
@@ -80,7 +80,7 @@ const Home = () => {
     return (
         <div className='home-page'>
 
-            <UserMenu className='user-menu--corner' />
+            <Navbar />
 
             {/* Page Header */}
             <header className='page-header'>
