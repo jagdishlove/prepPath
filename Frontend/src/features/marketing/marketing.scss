@@ -1,0 +1,202 @@
+$bg-page: #0d1117;
+$bg-card: #161b22;
+$border-color: #2a3348;
+$text-primary: #e6edf3;
+$text-muted: #7d8590;
+$accent: #ff2d78;
+
+.landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    padding: 1.25rem 1.5rem 2.5rem;
+    background-color: $bg-page;
+    color: $text-primary;
+
+    &__nav,
+    &__main {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    &__nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+        color: $text-primary;
+        text-decoration: none;
+    }
+
+    &__link {
+        color: $text-primary;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    // the global `main` rule centers content, so override it here
+    main#{&}__main {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 3.5rem;
+        min-height: 0;
+        flex: 1;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    &__hero {
+        text-align: center;
+        padding-top: 2rem;
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 3.25rem);
+            line-height: 1.15;
+
+            span {
+                color: $accent;
+            }
+        }
+
+        p {
+            max-width: 520px;
+            margin: 1rem auto 1.75rem;
+            color: $text-muted;
+            line-height: 1.6;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 0.75rem;
+        list-style: none;
+
+        li {
+            padding: 1.25rem;
+            background-color: $bg-card;
+            border: 1px solid $border-color;
+            border-radius: 0.75rem;
+        }
+
+        h3 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        p {
+            font-size: 0.875rem;
+            color: $text-muted;
+            line-height: 1.6;
+        }
+    }
+
+    &__step {
+        display: inline-block;
+        margin-bottom: 0.5rem;
+        font-weight: 800;
+        color: $accent;
+    }
+
+    main#{&}__legal {
+        max-width: 700px;
+        gap: 0.75rem;
+
+        h2 {
+            margin: 1rem 0 0;
+        }
+
+        p {
+            color: #adbac7;
+            line-height: 1.7;
+            font-size: 0.925rem;
+        }
+
+        a {
+            color: $accent;
+        }
+    }
+
+    &__sticky {
+        display: none;
+    }
+}
+
+.cta {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    background-color: $accent;
+    border: 1px solid $accent;
+    border-radius: 0.5rem;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+
+    &--secondary {
+        background: none;
+        border-color: $border-color;
+        color: $text-primary;
+    }
+}
+
+main.not-found {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+    background-color: $bg-page;
+    color: $text-primary;
+
+    p {
+        color: $text-muted;
+    }
+
+    .not-found__code {
+        font-size: 5rem;
+        font-weight: 800;
+        line-height: 1;
+        color: $accent;
+    }
+}
+
+@media (max-width: 768px) {
+    .landing {
+        padding-bottom: 6rem;
+
+        &__sticky {
+            display: block;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 0.75rem 1rem;
+            background-color: rgba($bg-card, 0.96);
+            border-top: 1px solid $border-color;
+
+            .cta {
+                display: block;
+            }
+        }
+    }
+}

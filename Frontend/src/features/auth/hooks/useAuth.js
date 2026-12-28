@@ -14,28 +14,22 @@ export const useAuth = () => {
 
 
     const handleLogin = async ({ email, password }) => {
-        setLoading(true)
         try {
             const data = await login({ email, password })
             setUser(data.user)
             showSnackbar(`Welcome back, ${data.user.username}.`, "success")
         } catch (err) {
             showSnackbar(await getErrorMessage(err, "Could not sign you in."))
-        } finally {
-            setLoading(false)
         }
     }
 
     const handleRegister = async ({ username, email, password }) => {
-        setLoading(true)
         try {
             const data = await register({ username, email, password })
             setUser(data.user)
             showSnackbar("Your account has been created.", "success")
         } catch (err) {
             showSnackbar(await getErrorMessage(err, "Could not create your account."))
-        } finally {
-            setLoading(false)
         }
     }
 

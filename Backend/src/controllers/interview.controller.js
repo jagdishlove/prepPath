@@ -1,4 +1,5 @@
 const pdfParse = require("pdf-parse")
+const { isValidObjectId } = require("mongoose")
 const { generateInterviewReport, generateResumePdf } = require("../services/ai.service")
 const interviewReportModel = require("../models/interviewReport.model")
 
@@ -133,7 +134,7 @@ async function getAllInterviewReportsController(req, res) {
 async function generateResumePdfController(req, res) {
     const { interviewReportId } = req.params
 
-    const interviewReport = await interviewReportModel.findById(interviewReportId)
+    const interviewReport = await interviewReportModel.findOne({ _id: interviewReportId, user: req.user.id })
 
     if (!interviewReport) {
         return res.status(404).json({
@@ -153,4 +154,21 @@ async function generateResumePdfController(req, res) {
     res.send(pdfBuffer)
 }
 
-module.exports = { generateInterViewReportController, getInterviewReportByIdController, getAllInterviewReportsController, generateResumePdfController }
+/**
+ * @description Controller to delete one of the logged in user's interview reports.
+ */
+async function deleteInterviewReportController(req, res) {
+    const { interviewId } = req.params
+
+    // matching on the user as well stops anyone deleting another person's report
+    const deleted = isValidObjectId(interviewId)
+        && await interviewReportModel.findOneAndDelete({ _id: interviewId, user: req.user.id })
+
+    if (!deleted) {
+        return res.status(404).json({ message: "Interview report not found." })
+    }
+
+    res.status(200).json({ message: "Interview report deleted successfully." })
+}
+
+module.exports = { deleteInterviewReportController, generateInterViewReportController, getInterviewReportByIdController, getAllInterviewReportsController, generateResumePdfController }

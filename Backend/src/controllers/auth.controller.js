@@ -4,7 +4,11 @@ const jwt = require("jsonwebtoken")
 const tokenBlacklistModel = require("../models/blacklist.model")
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const COOKIE_OPTIONS = { httpOnly: true } // page scripts cannot read the token
+// httpOnly: page scripts cannot read the token.
+// In production the frontend may be on another domain, which needs SameSite=None over HTTPS.
+const COOKIE_OPTIONS = process.env.NODE_ENV === "production"
+    ? { httpOnly: true, secure: true, sameSite: "none" }
+    : { httpOnly: true }
 
 const asText = (value) => typeof value === "string" ? value : ""
 
@@ -138,7 +142,7 @@ async function logoutUserController(req, res) {
         await tokenBlacklistModel.create({ token })
     }
 
-    res.clearCookie("token")
+    res.clearCookie("token", COOKIE_OPTIONS)
 
     res.status(200).json({
         message: "User logged out successfully"

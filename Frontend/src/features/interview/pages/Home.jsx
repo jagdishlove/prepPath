@@ -1,19 +1,27 @@
 import React, { useState } from 'react'
 import "../style/home.scss"
 import { useInterview } from '../hooks/useInterview.js'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useSnackbar } from '../../../components/snackbar/snackbar.context.jsx'
 import { LIMITS, validateReportForm, validateResume } from '../validation.js'
+import Footer from '../../../components/Footer'
+import Loader from '../../../components/Loader'
+import { usePageMeta } from '../../../components/usePageMeta'
+import ConfirmDialog from '../../../components/ConfirmDialog'
 import UserMenu from '../../auth/components/UserMenu'
 
 const Home = () => {
 
-    const { loading, generateReport,reports } = useInterview()
+    const { loading, generateReport, reports, deleteReport } = useInterview()
     const [ jobDescription, setJobDescription ] = useState("")
     const [ selfDescription, setSelfDescription ] = useState("")
     const [ resumeFile, setResumeFile ] = useState(null)
     const [ errors, setErrors ] = useState({})
+    const [ generating, setGenerating ] = useState(false)
+    const [ pendingDelete, setPendingDelete ] = useState(null)
+    const [ deleting, setDeleting ] = useState(false)
     const showSnackbar = useSnackbar()
+    usePageMeta('Dashboard', 'Create a new interview preparation plan or open a recent one.')
 
     const navigate = useNavigate()
 
@@ -50,18 +58,23 @@ const Home = () => {
             return
         }
 
+        setGenerating(true)
         const data = await generateReport({ jobDescription: jobDescription.trim(), selfDescription: selfDescription.trim(), resumeFile })
+        setGenerating(false)
         if (data) {
             navigate(`/interview/${data._id}`)
         }
     }
 
+    const confirmDelete = async () => {
+        setDeleting(true)
+        await deleteReport(pendingDelete._id)
+        setDeleting(false)
+        setPendingDelete(null)
+    }
+
     if (loading) {
-        return (
-            <main className='loading-screen'>
-                <h1>Loading your interview plan...</h1>
-            </main>
-        )
+        return <Loader message={generating ? 'Creating your interview plan. This takes about 30 seconds...' : 'Loading your dashboard...'} />
     }
 
     return (
@@ -194,22 +207,39 @@ const Home = () => {
                     <h2>My Recent Interview Plans</h2>
                     <ul className='reports-list'>
                         {reports.map(report => (
-                            <li key={report._id} className='report-item' onClick={() => navigate(`/interview/${report._id}`)}>
-                                <h3>{report.title || 'Untitled Position'}</h3>
-                                <p className='report-meta'>Generated on {new Date(report.createdAt).toLocaleDateString()}</p>
-                                <p className={`match-score ${report.matchScore >= 80 ? 'score--high' : report.matchScore >= 60 ? 'score--mid' : 'score--low'}`}>Match Score: {report.matchScore}%</p>
+                            <li key={report._id}>
+                                <Link to={`/interview/${report._id}`} className='report-item'>
+                                    <h3>{report.title || 'Untitled Position'}</h3>
+                                    <p className='report-meta'>Generated on {new Date(report.createdAt).toLocaleDateString()}</p>
+                                    <p className={`match-score ${report.matchScore >= 80 ? 'score--high' : report.matchScore >= 60 ? 'score--mid' : 'score--low'}`}>Match Score: {report.matchScore}%</p>
+                                </Link>
+                                <button
+                                    type='button'
+                                    className='report-delete'
+                                    aria-label={`Delete ${report.title || 'Untitled Position'}`}
+                                    title='Delete plan'
+                                    onClick={() => setPendingDelete(report)}
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden='true'><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /><path d="M10 11v6M14 11v6" /><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></svg>
+                                </button>
                             </li>
                         ))}
                     </ul>
                 </section>
             )}
 
-            {/* Page Footer */}
-            <footer className='page-footer'>
-                <a href='#'>Privacy Policy</a>
-                <a href='#'>Terms of Service</a>
-                <a href='#'>Help Center</a>
-            </footer>
+            {pendingDelete && (
+                <ConfirmDialog
+                    title='Delete this plan?'
+                    message={`"${pendingDelete.title || 'Untitled Position'}" will be permanently deleted. This cannot be undone.`}
+                    confirmLabel={deleting ? 'Deleting...' : 'Delete'}
+                    busy={deleting}
+                    onConfirm={confirmDelete}
+                    onCancel={() => setPendingDelete(null)}
+                />
+            )}
+
+            <Footer />
         </div>
     )
 }

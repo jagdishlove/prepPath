@@ -106,12 +106,17 @@ prepPath/
 └── Frontend/
     └── src/
         ├── components/    # Shared components
-        └── features/      # Auth and interview screens
+        └── features/      # Auth, interview and public pages
 ```
 
 ## Important notes
 
 - **Never commit `.env`.** It holds your secret keys.
-- The app is set up for local development. The API address and allowed website address are written in the code, so change them before deploying.
+- `Backend/.env.example` and `Frontend/.env.example` list every setting.
 - If you see `Could not find Chrome` when downloading a resume, run `npx puppeteer browsers install chrome` inside `Backend`.
 - If you see `secretOrPrivateKey must have a value`, add `JWT_SECRET` to `.env` and restart the server.
+
+## Deploying
+
+- Frontend: set `VITE_API_URL` (backend address) and `VITE_SITE_URL` (site address), then run `pnpm build`. Configure your host to serve `index.html` for every path.
+- Backend: set `CLIENT_URL` (site address) and `NODE_ENV=production`. Both sites must use HTTPS. Hosting them on subdomains of one domain avoids browsers blocking the login cookie.

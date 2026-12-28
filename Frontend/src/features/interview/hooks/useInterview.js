@@ -1,4 +1,4 @@
-import { getAllInterviewReports, generateInterviewReport, getInterviewReportById, generateResumePdf } from "../services/interview.api"
+import { getAllInterviewReports, generateInterviewReport, getInterviewReportById, generateResumePdf, deleteInterviewReport } from "../services/interview.api"
 import { useContext, useEffect } from "react"
 import { InterviewContext } from "../interview.context"
 import { useNavigate, useParams } from "react-router"
@@ -67,7 +67,6 @@ export const useInterview = () => {
     }
 
     const getResumePdf = async (interviewReportId) => {
-        setLoading(true)
         try {
             const response = await generateResumePdf({ interviewReportId })
             const url = window.URL.createObjectURL(new Blob([ response ], { type: "application/pdf" }))
@@ -82,8 +81,17 @@ export const useInterview = () => {
         catch (error) {
             console.log(error)
             showSnackbar(await getErrorMessage(error, "Could not download your resume."))
-        } finally {
-            setLoading(false)
+        }
+    }
+
+    const deleteReport = async (interviewReportId) => {
+        try {
+            await deleteInterviewReport(interviewReportId)
+            setReports(current => current.filter(item => item._id !== interviewReportId))
+            showSnackbar("Interview plan deleted.", "success")
+        } catch (error) {
+            console.log(error)
+            showSnackbar(await getErrorMessage(error, "Could not delete this plan."))
         }
     }
 
@@ -95,6 +103,6 @@ export const useInterview = () => {
         }
     }, [ interviewId ])
 
-    return { loading, report, reports, generateReport, getReportById, getReports, getResumePdf }
+    return { loading, report, reports, generateReport, getReportById, getReports, getResumePdf, deleteReport }
 
 }

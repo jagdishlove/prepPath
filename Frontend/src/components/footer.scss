@@ -1,0 +1,16 @@
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+
+    a {
+        font-size: 0.8rem;
+        color: #7d8590;
+        text-decoration: none;
+
+        &:hover {
+            color: #e6edf3;
+        }
+    }
+}
