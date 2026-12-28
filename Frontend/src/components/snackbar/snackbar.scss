@@ -1,0 +1,49 @@
+.snackbar {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.8rem 1rem;
+    background-color: #161b22;
+    border: 1px solid #2a3348;
+    border-left: 4px solid;
+    border-radius: 0.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    color: #e6edf3;
+    font-size: 0.875rem;
+    animation: snackbar-in 0.2s ease-out;
+
+    &--error {
+        border-left-color: #ff4d4d;
+    }
+
+    &--success {
+        border-left-color: #3fb950;
+    }
+
+    &__close {
+        background: none;
+        border: none;
+        color: #7d8590;
+        font-size: 1.2rem;
+        line-height: 1;
+        cursor: pointer;
+
+        &:hover {
+            color: #e6edf3;
+        }
+    }
+}
+
+@keyframes snackbar-in {
+    from {
+        opacity: 0;
+        translate: 0 0.75rem;
+    }
+}
