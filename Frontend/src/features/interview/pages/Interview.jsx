@@ -4,6 +4,8 @@ import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate, useParams } from 'react-router'
 import Loader from '../../../components/Loader'
 import { usePageMeta } from '../../../components/usePageMeta'
+import { motion } from 'motion/react'
+import Collapse from '../../../components/Collapse'
 import Navbar from '../../../components/Navbar'
 import Footer from '../../../components/Footer'
 
@@ -34,7 +36,7 @@ const QuestionCard = ({ item, index }) => {
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
                 </span>
             </div>
-            {open && (
+            <Collapse open={open}>
                 <div className='q-card__body'>
                     <div className='q-card__section'>
                         <span className='q-card__tag q-card__tag--intention'>Intention</span>
@@ -45,7 +47,7 @@ const QuestionCard = ({ item, index }) => {
                         <p>{item.answer}</p>
                     </div>
                 </div>
-            )}
+            </Collapse>
         </div>
     )
 }
@@ -124,6 +126,7 @@ const Interview = () => {
                                 className={`interview-nav__item ${activeNav === item.id ? 'interview-nav__item--active' : ''}`}
                                 onClick={() => setActiveNav(item.id)}
                             >
+                                {activeNav === item.id && <motion.span layoutId='nav-highlight' className='interview-nav__highlight' transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
                                 <span className='interview-nav__icon'>{item.icon}</span>
                                 {item.label}
                             </button>

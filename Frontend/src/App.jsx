@@ -1,3 +1,4 @@
+import { MotionConfig } from "motion/react"
 import { RouterProvider } from "react-router"
 import { router } from "./app.routes.jsx"
 import { AuthProvider } from "./features/auth/auth.context.jsx"
@@ -7,6 +8,7 @@ import { InterviewProvider } from "./features/interview/interview.context.jsx"
 function App() {
 
   return (
+    <MotionConfig reducedMotion="user">
     <SnackbarProvider>
       <AuthProvider>
         <InterviewProvider>
@@ -14,6 +16,7 @@ function App() {
         </InterviewProvider>
       </AuthProvider>
     </SnackbarProvider>
+    </MotionConfig>
   )
 }
 

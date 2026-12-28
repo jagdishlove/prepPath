@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import { useCountUp } from './effects'
+import Collapse from '../../components/Collapse'
 
 const SKILLS = [
     { name: 'System design', severity: 'high' },
@@ -16,13 +18,14 @@ const QUESTIONS = [
 const HeroPreview = () => {
 
     const [ openIndex, setOpenIndex ] = useState(0)
+    const score = useCountUp(82)
 
     return (
         <figure className='preview'>
             <div className='preview__panel'>
                 <div className='preview__side'>
-                    <div className='preview__score'>
-                        <strong>82%</strong>
+                    <div className='preview__score' style={{ '--score': `${score}%` }}>
+                        <strong>{score}%</strong>
                         <span>Match</span>
                     </div>
                     <p className='preview__label'>Skill gaps</p>
@@ -40,7 +43,7 @@ const HeroPreview = () => {
                                 <span>Q{i + 1}</span>
                                 {item.question}
                             </button>
-                            {openIndex === i && <p>{item.answer}</p>}
+                            <Collapse open={openIndex === i}><p>{item.answer}</p></Collapse>
                         </li>
                     ))}
                 </ul>

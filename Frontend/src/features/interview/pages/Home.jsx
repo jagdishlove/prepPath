@@ -4,6 +4,7 @@ import { useInterview } from '../hooks/useInterview.js'
 import { Link, useNavigate } from 'react-router'
 import { useSnackbar } from '../../../components/snackbar/snackbar.context.jsx'
 import { LIMITS, validateReportForm, validateResume } from '../validation.js'
+import { AnimatePresence, motion } from 'motion/react'
 import Footer from '../../../components/Footer'
 import Loader from '../../../components/Loader'
 import { usePageMeta } from '../../../components/usePageMeta'
@@ -206,8 +207,15 @@ const Home = () => {
                 <section className='recent-reports'>
                     <h2>My Recent Interview Plans</h2>
                     <ul className='reports-list'>
-                        {reports.map(report => (
-                            <li key={report._id}>
+                        <AnimatePresence mode='popLayout'>
+                        {reports.map((report, i) => (
+                            <motion.li
+                                key={report._id}
+                                layout
+                                initial={{ opacity: 0, y: 16 }}
+                                animate={{ opacity: 1, y: 0, transition: { delay: Math.min(i, 8) * 0.06 } }}
+                                exit={{ opacity: 0, scale: 0.8 }}
+                            >
                                 <Link to={`/interview/${report._id}`} className='report-item'>
                                     <h3>{report.title || 'Untitled Position'}</h3>
                                     <p className='report-meta'>Generated on {new Date(report.createdAt).toLocaleDateString()}</p>
@@ -222,22 +230,25 @@ const Home = () => {
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden='true'><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /><path d="M10 11v6M14 11v6" /><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></svg>
                                 </button>
-                            </li>
+                            </motion.li>
                         ))}
+                        </AnimatePresence>
                     </ul>
                 </section>
             )}
 
-            {pendingDelete && (
-                <ConfirmDialog
-                    title='Delete this plan?'
-                    message={`"${pendingDelete.title || 'Untitled Position'}" will be permanently deleted. This cannot be undone.`}
-                    confirmLabel={deleting ? 'Deleting...' : 'Delete'}
-                    busy={deleting}
-                    onConfirm={confirmDelete}
-                    onCancel={() => setPendingDelete(null)}
-                />
-            )}
+            <AnimatePresence>
+                {pendingDelete && (
+                    <ConfirmDialog
+                        title='Delete this plan?'
+                        message={`"${pendingDelete.title || 'Untitled Position'}" will be permanently deleted. This cannot be undone.`}
+                        confirmLabel={deleting ? 'Deleting...' : 'Delete'}
+                        busy={deleting}
+                        onConfirm={confirmDelete}
+                        onCancel={() => setPendingDelete(null)}
+                    />
+                )}
+            </AnimatePresence>
 
             <Footer />
         </div>

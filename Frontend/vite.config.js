@@ -36,4 +36,12 @@ const seo = (env) => {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   plugins: [ react(), seo(loadEnv(mode, process.cwd())) ],
+  build: {
+    rollupOptions: {
+      output: {
+        // the animation library changes rarely, so let browsers cache it on its own
+        manualChunks: (id) => /node_modules\/(motion|motion-dom|motion-utils|framer-motion)\//.test(id) ? 'motion' : undefined,
+      },
+    },
+  },
 }))

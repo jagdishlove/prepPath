@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react'
+import { motion } from 'motion/react'
 import './confirmDialog.scss'
 
 const ConfirmDialog = ({ title, message, confirmLabel, busy, onConfirm, onCancel }) => {
@@ -13,7 +14,11 @@ const ConfirmDialog = ({ title, message, confirmLabel, busy, onConfirm, onCancel
     }, [])
 
     return (
-        <dialog
+        <motion.dialog
+            initial={{ opacity: 0, scale: 0.9, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.18 }}
             ref={dialogRef}
             className='confirm-dialog'
             aria-labelledby='confirm-title'
@@ -25,7 +30,7 @@ const ConfirmDialog = ({ title, message, confirmLabel, busy, onConfirm, onCancel
                 <button type='button' autoFocus onClick={onCancel} disabled={busy}>Cancel</button>
                 <button type='button' className='confirm-dialog__danger' onClick={onConfirm} disabled={busy}>{confirmLabel}</button>
             </div>
-        </dialog>
+        </motion.dialog>
     )
 }
 

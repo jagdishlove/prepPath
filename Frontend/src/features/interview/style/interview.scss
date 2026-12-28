@@ -109,14 +109,24 @@ $severity-low: #3fb950;
             color: $text-primary;
         }
 
+        position: relative;
+        isolation: isolate;
+
         &--active {
-            background-color: rgba($accent, 0.1);
             color: $accent;
 
             .interview-nav__icon svg {
                 stroke: $accent;
             }
         }
+    }
+
+    &__highlight {
+        position: absolute;
+        inset: 0;
+        border-radius: 0.5rem;
+        background-color: rgba($accent, 0.12);
+        z-index: -1;
     }
 
     &__item--back {

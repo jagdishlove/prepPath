@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react"
+import { AnimatePresence, motion } from "motion/react"
 import "./snackbar.scss"
 
 const SnackbarContext = createContext()
@@ -20,16 +21,21 @@ export const SnackbarProvider = ({ children }) => {
     return (
         <SnackbarContext.Provider value={showSnackbar}>
             {children}
-            {snackbar && (
-                <div
-                    key={snackbar.id}
-                    className={`snackbar snackbar--${snackbar.type}`}
-                    role={snackbar.type === "error" ? "alert" : "status"}
-                >
-                    <span>{snackbar.message}</span>
-                    <button type='button' className='snackbar__close' onClick={() => setSnackbar(null)} aria-label='Close'>&times;</button>
-                </div>
-            )}
+            <AnimatePresence>
+                {snackbar && (
+                    <motion.div
+                        key={snackbar.id}
+                        className={`snackbar snackbar--${snackbar.type}`}
+                        role={snackbar.type === "error" ? "alert" : "status"}
+                        initial={{ opacity: 0, y: 24, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 12, scale: 0.95 }}
+                    >
+                        <span>{snackbar.message}</span>
+                        <button type='button' className='snackbar__close' onClick={() => setSnackbar(null)} aria-label='Close'>&times;</button>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </SnackbarContext.Provider>
     )
 }
