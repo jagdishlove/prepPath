@@ -2,6 +2,7 @@ const pdfParse = require("pdf-parse")
 const { isValidObjectId } = require("mongoose")
 const { generateInterviewReport, generateResumePdf } = require("../services/ai.service")
 const interviewReportModel = require("../models/interviewReport.model")
+const { COSTS, spendCoins, refundCoins, notEnoughCoins } = require("../services/coins.service")
 
 
 
@@ -65,6 +66,11 @@ async function generateInterViewReportController(req, res) {
         }
     }
 
+    // charged only after the input is valid
+    if (!await spendCoins(req.user.id, COSTS.report)) {
+        return res.status(402).json(notEnoughCoins(COSTS.report))
+    }
+
     try {
         const interViewReportByAi = await generateInterviewReport({
             resume,
@@ -86,6 +92,7 @@ async function generateInterViewReportController(req, res) {
         })
     } catch (error) {
         console.log(error)
+        await refundCoins(req.user.id, COSTS.report)
         res.status(502).json({
             message: "Could not generate your interview plan. Please try again."
         })
@@ -144,7 +151,21 @@ async function generateResumePdfController(req, res) {
 
     const { resume, jobDescription, selfDescription } = interviewReport
 
-    const pdfBuffer = await generateResumePdf({ resume, jobDescription, selfDescription })
+    if (!await spendCoins(req.user.id, COSTS.resume)) {
+        return res.status(402).json(notEnoughCoins(COSTS.resume))
+    }
+
+    let pdfBuffer
+
+    try {
+        pdfBuffer = await generateResumePdf({ resume, jobDescription, selfDescription })
+    } catch (error) {
+        console.log(error)
+        await refundCoins(req.user.id, COSTS.resume)
+        return res.status(502).json({
+            message: "Could not create your resume. Please try again."
+        })
+    }
 
     res.set({
         "Content-Type": "application/pdf",

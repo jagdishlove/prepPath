@@ -2,6 +2,7 @@ const userModel = require("../models/user.model")
 const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const tokenBlacklistModel = require("../models/blacklist.model")
+const { SIGNUP_COINS, COSTS, getToday, syncCoins } = require("../services/coins.service")
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // httpOnly: page scripts cannot read the token.
@@ -11,6 +12,15 @@ const COOKIE_OPTIONS = process.env.NODE_ENV === "production"
     : { httpOnly: true }
 
 const asText = (value) => typeof value === "string" ? value : ""
+
+// the only user fields the frontend may see
+const publicUser = (user) => ({
+    id: user._id,
+    username: user.username,
+    email: user.email,
+    coins: user.coins,
+    coinCosts: COSTS
+})
 
 /**
  * @name registerUserController
@@ -56,7 +66,9 @@ async function registerUserController(req, res) {
     const user = await userModel.create({
         username,
         email,
-        password: hash
+        password: hash,
+        coins: SIGNUP_COINS,
+        lastBonusDay: getToday()
     })
 
     const token = jwt.sign(
@@ -70,11 +82,7 @@ async function registerUserController(req, res) {
 
     res.status(201).json({
         message: "User registered successfully",
-        user: {
-            id: user._id,
-            username: user.username,
-            email: user.email
-        }
+        user: publicUser(user)
     })
 
 }
@@ -121,11 +129,7 @@ async function loginUserController(req, res) {
     res.cookie("token", token, COOKIE_OPTIONS)
     res.status(200).json({
         message: "User loggedIn successfully.",
-        user: {
-            id: user._id,
-            username: user.username,
-            email: user.email
-        }
+        user: publicUser(await syncCoins(user._id))
     })
 }
 
@@ -156,17 +160,11 @@ async function logoutUserController(req, res) {
  */
 async function getMeController(req, res) {
 
-    const user = await userModel.findById(req.user.id)
-
-
+    const user = await syncCoins(req.user.id)
 
     res.status(200).json({
         message: "User details fetched successfully",
-        user: {
-            id: user._id,
-            username: user.username,
-            email: user.email
-        }
+        user: publicUser(user)
     })
 
 }

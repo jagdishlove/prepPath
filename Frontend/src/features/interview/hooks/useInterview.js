@@ -2,6 +2,8 @@ import { getAllInterviewReports, generateInterviewReport, getInterviewReportById
 import { useContext, useEffect } from "react"
 import { InterviewContext } from "../interview.context"
 import { useNavigate, useParams } from "react-router"
+import { AuthContext } from "../../auth/auth.context"
+import { getMe } from "../../auth/services/auth.api"
 import { useSnackbar } from "../../../components/snackbar/snackbar.context.jsx"
 import { getErrorMessage } from "../services/getErrorMessage.js"
 
@@ -18,6 +20,17 @@ export const useInterview = () => {
     }
 
     const { loading, setLoading, report, setReport, reports, setReports } = context
+    const { setUser } = useContext(AuthContext)
+
+    // the server owns the coin balance, so read it again after anything that can cost coins
+    const refreshCoins = async () => {
+        try {
+            const data = await getMe()
+            setUser(data.user)
+        } catch (error) {
+            console.log(error)
+        }
+    }
 
     const generateReport = async ({ jobDescription, selfDescription, resumeFile }) => {
         setLoading(true)
@@ -31,6 +44,7 @@ export const useInterview = () => {
             showSnackbar(await getErrorMessage(error, "Could not generate your interview plan."))
             return null
         } finally {
+            await refreshCoins()
             setLoading(false)
         }
     }
@@ -81,6 +95,9 @@ export const useInterview = () => {
         catch (error) {
             console.log(error)
             showSnackbar(await getErrorMessage(error, "Could not download your resume."))
+        }
+        finally {
+            await refreshCoins()
         }
     }
 

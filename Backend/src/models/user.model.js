@@ -17,7 +17,15 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true
-    }
+    },
+
+    // no schema defaults: accounts without these fields are filled in by syncCoins
+    coins: {
+        type: Number,
+        min: 0,
+    },
+
+    lastBonusDay: String
 })
 
 const userModel = mongoose.model("users", userSchema)
